@@ -1,0 +1,11 @@
+{
+  "field": {
+    "length": 3.527,
+    "width": 2.351
+  },
+  "calibration": {
+    "_comment": "actually inner intersection points",
+    "chessboard_size": [12, 8],
+    "square_size": 40
+  }
+}
