@@ -52,6 +52,8 @@ def main():
     try:
         import cv2
         import numpy as np
+import utils.transport
+import utils.session
     except ImportError as e:
         QMessageBox.critical(None, "Dependencies Missing", 
                            f"Required library not found: {e}\n"

@@ -3,3 +3,5 @@ __pycache__
 images
 calib
 pose_results
+config.bat
+node_modules

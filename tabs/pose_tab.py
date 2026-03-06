@@ -149,6 +149,10 @@ class PoseTab(QWidget):
         self.reset_btn.clicked.connect(self.reset_points)
         controls.addWidget(self.reset_btn)
         
+        self.undo_btn = QPushButton("Undo Last Point")
+        self.undo_btn.clicked.connect(self.undo_last_point)
+        controls.addWidget(self.undo_btn)
+        
         self.calc_btn = QPushButton("Calculate Pose & Draw Grid")
         self.calc_btn.clicked.connect(self.calculate_pose)
         self.calc_btn.setEnabled(False)
@@ -190,6 +194,15 @@ class PoseTab(QWidget):
         self.calc_btn.setEnabled(False)
         self.calc_btn.setStyleSheet("font-weight: bold;")
         self.populate_point_list()
+
+    def undo_last_point(self):
+        if self.image_points:
+            self.image_points.pop()
+            self.calc_btn.setEnabled(False)
+            self.calc_btn.setStyleSheet("font-weight: bold;")
+            if hasattr(self, 'projection_overlay'):
+                del self.projection_overlay
+            self.populate_point_list()
 
     def toggle_camera(self):
         if not self.check_calibration(): return
